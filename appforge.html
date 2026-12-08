@@ -102,7 +102,7 @@ function expand(o){if(!o.film)return o;const f=o.film,rf=f.refs||[],r=f.ratio||'
  if(f.video!==false)st.push({id:'vid',block:'video.gen',label:'Vidéos',each:'plan.scenes',prompt:'{{item.motion}}. '+(f.fx||'')+' No text, no subtitles, no logos.',images:['img.i',...rf],seconds:f.seconds||6,ratio:r});
  return{...o,steps:st}}
 function valid(o){if(!o||typeof o!='object')return'Spécification invalide';if(!o.name)return'Nom manquant';if(!Array.isArray(o.fields))o.fields=[];
- const ids=new Set;o.fields=o.fields.map(f=>{f={...f};f.id=String(f.id||'champ').replace(/\W/g,'_')||'champ';f.type=['text','textarea','select','chips','image','number','range','toggle'].includes(f.type)?f.type:'text';return f});
+ const ids=new Set;o.fields.forEach(f=>{f.id=String(f.id||'champ').replace(/\W/g,'_')||'champ';f.type=['text','textarea','select','chips','image','number','range','toggle'].includes(f.type)?f.type:'text'});
  for(const f of o.fields){if(f.id=='i'||f.id=='item')return'Identifiant de champ réservé : '+f.id;if(ids.has(f.id))return'Identifiant de champ en doublon : '+f.id;ids.add(f.id)}
  if(o.film&&!ids.has('scenes'))o.fields.push({id:'scenes',label:'Nombre de plans',type:'range',min:1,max:6,default:3});
  const a=expand(o);if(!Array.isArray(a.steps)||!a.steps.length)return'Aucune étape';
